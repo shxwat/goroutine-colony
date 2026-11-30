@@ -83,7 +83,7 @@ export type ColonyEvent = Stamp &
     | { type: 'PAYLOAD_CONSUME'; gid: number; pid: number }
     | { type: 'MUTEX_MAKE'; gid?: number; mu: string; layout?: MutexLayout }
     | { type: 'MUTEX_LOCK'; gid: number; mu: string }
-    | { type: 'MUTEX_WAIT'; gid: number; mu: string }
+    | { type: 'MUTEX_BLOCK'; gid: number; mu: string }
     | { type: 'MUTEX_UNLOCK'; gid: number; mu: string }
     | { type: 'MEMORY_ALLOC'; gid?: number; mem: string; value: CellValue; addr?: string; layout?: MemoryLayout; label?: string; group?: string; tone?: Tone }
     | { type: 'MEMORY_READ'; gid: number; mem: string; value: CellValue; tone?: Tone }

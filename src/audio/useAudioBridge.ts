@@ -36,7 +36,7 @@ export function useAudioBridge() {
         case 'GOROUTINE_BLOCK':
           if (e.state === 'BLOCKED') audio.block()
           break
-        case 'MUTEX_WAIT':
+        case 'MUTEX_BLOCK':
           audio.block()
           break
         case 'MUTEX_LOCK':
