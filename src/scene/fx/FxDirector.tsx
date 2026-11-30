@@ -67,7 +67,7 @@ export function FxDirector() {
           if (mu) ripple(mu.layout.pos[0], mu.layout.pos[1], PALETTE.go, 0.9)
           break
         }
-        case 'MUTEX_WAIT': {
+        case 'MUTEX_BLOCK': {
           const c = creatures.get(e.gid)
           if (c) ripple(c.pos.x, c.pos.z, PALETTE.ember, 0.8)
           break

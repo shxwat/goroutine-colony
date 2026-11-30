@@ -221,7 +221,7 @@ export class VirtualRuntime implements EventSource {
         mu.q.push(gid)
         g.wakeAt = null
         g.wakeEvent = true
-        this.emit({ type: 'MUTEX_WAIT', gid, mu: op.mu, line })
+        this.emit({ type: 'MUTEX_BLOCK', gid, mu: op.mu, line })
         return
       }
 

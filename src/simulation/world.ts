@@ -181,7 +181,7 @@ export class World {
         if (g) this.park(g, e.state, e.reason, e.on, seq)
         break
 
-      case 'MUTEX_WAIT':
+      case 'MUTEX_BLOCK':
         if (g) this.park(g, 'BLOCKED', 'sync.Mutex.Lock', e.mu, seq)
         break
 

@@ -100,7 +100,7 @@ export function CameraDirector({ shot }: { shot: CameraShot }) {
           const t = new Vector3((f.a[0] * 2 + f.b[0]) / 3, 0.6, (f.a[2] * 2 + f.b[2]) / 3)
           setFocus({ target: t, distance: shot.distance * 0.78, until: now + 4.5, weight: 0.55, start: now })
         }
-        if (e.type === 'MUTEX_WAIT') {
+        if (e.type === 'MUTEX_BLOCK') {
           const mu = world.mutexes.get(e.mu)
           if (!mu || focus.current?.push) return
           setFocus({ target: new Vector3(mu.layout.pos[0], 0.5, mu.layout.pos[1] + 0.8), distance: shot.distance * 0.82, until: now + 4, weight: 0.4, start: now })

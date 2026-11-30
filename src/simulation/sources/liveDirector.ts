@@ -150,11 +150,11 @@ export class LiveDirector implements EventSource {
   private prepare(e: ColonyEvent): number {
     const w = this.world
     switch (e.type) {
-      case 'MUTEX_WAIT':
+      case 'MUTEX_BLOCK':
       case 'MUTEX_LOCK': {
         const g = w.goroutines.get(e.gid)
         if (!g || g.anchor === `${e.mu}.gate` || g.anchor === `${e.mu}.inside`) return 0
-        return this.moveTo(e.gid, `${e.mu}.gate`) * (e.type === 'MUTEX_WAIT' ? 0.4 : 1)
+        return this.moveTo(e.gid, `${e.mu}.gate`) * (e.type === 'MUTEX_BLOCK' ? 0.4 : 1)
       }
       case 'MEMORY_READ':
       case 'MEMORY_WRITE': {
@@ -205,7 +205,7 @@ function keysOf(e: ColonyEvent): string[] {
     case 'MEMORY_ALLOC':
     case 'RACE_DETECTED':
       return [`mem:${e.mem}`]
-    case 'MUTEX_WAIT':
+    case 'MUTEX_BLOCK':
     case 'GOROUTINE_DONE':
     case 'GOROUTINE_WAKE':
     case 'GOROUTINE_BLOCK':

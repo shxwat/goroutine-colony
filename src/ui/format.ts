@@ -42,7 +42,7 @@ export function formatEvent(e: ColonyEvent, world: World): LogLine | null {
       return { ...base, gid: e.gid ?? null, tone: 'sync', text: `var ${e.mu} sync.Mutex` }
     case 'MUTEX_LOCK':
       return { ...base, gid: e.gid, tone: 'sync', text: `${g(e.gid)} ${e.mu}.Lock()  acquired` }
-    case 'MUTEX_WAIT':
+    case 'MUTEX_BLOCK':
       return { ...base, gid: e.gid, tone: 'block', text: `${g(e.gid)} ${e.mu}.Lock()  contended` }
     case 'MUTEX_UNLOCK':
       return { ...base, gid: e.gid, tone: 'run', text: `${g(e.gid)} ${e.mu}.Unlock()` }
