@@ -160,6 +160,7 @@ Link straight to a story with `?scenario=channel`, `buffer`, `mutex`, `race` or 
 | `Space` | Pause / resume |
 | `R` | Replay |
 | `M` | Sound on / off (starts muted) |
+| `F` | Fullscreen on / off |
 | Drag · Scroll | Orbit · Zoom |
 | Click a creature | Follow that goroutine (`Esc` to stop) |
 | Hover anything | See its details: state, what it's waiting on, buffer fill, lock owner |
