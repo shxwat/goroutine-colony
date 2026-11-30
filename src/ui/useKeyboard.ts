@@ -8,11 +8,12 @@ export function useKeyboard() {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return
       const s = useColony.getState()
+      const key = e.key.toLowerCase()
       if (e.code === 'Space') {
         e.preventDefault()
         s.togglePause()
-      } else if (e.key === 'r' || e.key === 'R') s.replay()
-      else if (e.key === 'm' || e.key === 'M') s.toggleMute()
+      } else if (key === 'r') s.replay()
+      else if (key === 'm') s.toggleMute()
       else if (e.key === 'Escape') s.select(null)
       else if (/^[1-9]$/.test(e.key) && !s.live) {
         const sc = SCENARIOS[+e.key - 1]
