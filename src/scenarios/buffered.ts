@@ -20,7 +20,7 @@ function* consume(): Program {
 }
 
 export const buffered: Scenario = {
-  id: 'buffer',
+  id: 'buffered',
   label: 'BUFFER',
   caption: 'make(chan Job, 3) — three slots. the fourth sender waits outside',
   code: [
