@@ -79,9 +79,9 @@ function liveUrl(): string | null {
 
 /** ?scenario=deadlock deep-links straight into a story. */
 function initialScenario() {
-  const ids = ['channel', 'buffer', 'mutex', 'race', 'deadlock']
+  const ids = ['channel', 'buffered', 'mutex', 'race', 'deadlock']
   const q = new URLSearchParams(location.search).get('scenario')
-  return q && ids.includes(q) ? q : 'buffer'
+  return q && ids.includes(q) ? q : 'buffered'
 }
 
 const emptyTally = { requests: 0, success: 0, rejected: 0, error: 0 }

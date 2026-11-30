@@ -7,7 +7,7 @@ import { unbuffered } from './unbuffered'
 
 export const SCENARIOS: Scenario[] = [unbuffered, buffered, mutex, race, deadlock]
 
-export const DEFAULT_SCENARIO = 'buffer'
+export const DEFAULT_SCENARIO = 'buffered'
 
 export const scenarioById = (id: string) => SCENARIOS.find((s) => s.id === id) ?? SCENARIOS[1]
 
